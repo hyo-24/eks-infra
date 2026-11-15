@@ -85,7 +85,7 @@ eks-infra             22개 리소스 (이 저장소) — EKS·노드그룹·IAM
 | `lbc.tf` | OIDC provider, AWS Load Balancer Controller용 IAM 역할 (IRSA) |
 | `variables.tf` | 리전, 클러스터 이름, 노드 타입, DB 비밀번호 변수 |
 | `outputs.tf` | `vpc_id`, `rds_endpoint`, `lbc_role_arn` — 생성 후에야 알 수 있는 값 |
-| `iam_policy.json` | AWS 공식 Load Balancer Controller 권한 정책 (78개 액션) |
+| `iam_policy.json` | AWS 공식 Load Balancer Controller 권한 정책 (Statement 16개 / Action 86개) |
 | `member.yaml` / `auth.yaml` | Deployment(replicas 2) + Service(ClusterIP) |
 | `ingress.yaml` | ALB 경로 분기 규칙과 `/internal` 차단 |
 | `capture.sh` | 클러스터 상태·API 테스트 결과를 한 번에 파일로 수집 (JWT는 마스킹) |
