@@ -38,8 +38,8 @@ spec:
             httpGet:
               path: /actuator/health/readiness
               port: 8081
-            periodSeconds: 10
-            timeoutSeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 2
             failureThreshold: 3
           env:
             # RDS 주소: application.yml의 옛 주소 대신 새 RDS로 덮어쓰기
@@ -66,8 +66,8 @@ kind: Service
 metadata:
   name: member-service
   annotations:
-    # ALB가 "얘 살아있니?" 물어볼 주소 (actuator health — DB 연결까지 점검)
-    alb.ingress.kubernetes.io/healthcheck-path: /actuator/health
+    # ALB가 "얘 살아있니?" 물어볼 주소 (actuator health — DB 연결까지 점검. DB 연결은 모니터링, 알림으로 할거라서 readinessProbe만 ALB에 알려줌)
+    alb.ingress.kubernetes.io/healthcheck-path: /actuator/health/readiness
 spec:
   type: ClusterIP                  # 내선번호만 (외부 직접 접속 불가)
   selector:

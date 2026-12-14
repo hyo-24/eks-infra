@@ -26,7 +26,7 @@ spec:
               path: /actuator/health/liveness
               port: 8080
             periodSeconds: 5
-            failureThreshold: 10
+            failureThreshold: 30
           livenessProbe:
             httpGet:
               path: /actuator/health/liveness
@@ -38,8 +38,8 @@ spec:
             httpGet:
               path: /actuator/health/readiness
               port: 8080
-            periodSeconds: 10
-            timeoutSeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 2
             failureThreshold: 3
           env:
             # auth가 member를 부를 주소: 옛 EC2 IP 대신 Service 이름(내선번호)으로
@@ -56,8 +56,8 @@ kind: Service
 metadata:
   name: auth-service
   annotations:
-    # auth는 화면이 없어서, 아까 추가한 actuator 헬스체크 주소를 알려줌
-    alb.ingress.kubernetes.io/healthcheck-path: /actuator/health
+    # auth는 화면이 없어서, 아까 추가한 actuator 헬스체크 주소를 알려줌 (ALB는 readinessProbe만 가능)
+    alb.ingress.kubernetes.io/healthcheck-path: /actuator/health/readiness
 spec:
   type: ClusterIP
   selector:
