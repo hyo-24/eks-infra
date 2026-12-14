@@ -54,3 +54,27 @@ spec:
   ports:
     - port: 8081
       targetPort: 8081
+
+startupProbe:
+        httpGet:/actuator/health/liveness
+        path: /actuator/health/liveness
+        port: 8081
+        periodSeconds: 5
+        failureThreshold: 10
+
+livenessProbe:
+        httpGet:/actuator/health/liveness
+        path: /actuator/health/liveness
+        port: 8081
+        periodSeconds: 10
+        timeoutSeconds: 5
+        failureThreshold: 3
+
+readinessProbe:
+        httpGet:/actuator/health/readiness
+        path: /actuator/health/readiness
+        port: 8081
+        periodSeconds: 10
+        timeoutSeconds: 5
+        failureThreshold: 3
+                
