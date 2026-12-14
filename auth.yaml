@@ -21,6 +21,26 @@ spec:
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
+          startupProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8081
+            periodSeconds: 5
+            failureThreshold: 10
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8081
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8081
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
           env:
             # auth가 member를 부를 주소: 옛 EC2 IP 대신 Service 이름(내선번호)으로
             - name: MEMBER_SERVICE_URL
@@ -46,25 +66,4 @@ spec:
     - port: 8080
       targetPort: 8080
 
-livenessProbe: 
-  httpGet: /actuator/health/liveness
-  path: /actuator/health/liveness
-  port: 8080
-  periodSeconds: 10
-  failureThreshold: 3 
-  timeoutSeconds: 5
 
-readinessProbe:
-  httpGet: /actuator/health/readiness
-  path: /actuator/health/readiness
-  port: 8080
-  periodSeconds: 10
-  failureThreshold: 3
-  timeoutSeconds: 5
-
-startupProbe:
-  httpGet: /actuator/health/liveness
-  path: /actuator/health/liveness
-  port: 8080  
-  periodSeconds: 5
-  failureThreshold: 30    
